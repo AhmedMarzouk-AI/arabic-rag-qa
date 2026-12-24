@@ -1,4 +1,4 @@
-.PHONY: data corpus index eval eval-dense readme ask test lint all
+.PHONY: data corpus index eval eval-dense figures readme ask test lint all
 
 all: data corpus index eval readme
 
@@ -17,7 +17,10 @@ eval: index
 eval-dense: eval
 	python scripts/run_dense.py
 
-readme:
+figures:
+	python scripts/figures.py
+
+readme: figures
 	python scripts/report.py
 
 ask:

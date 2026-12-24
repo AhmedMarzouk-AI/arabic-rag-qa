@@ -125,6 +125,8 @@ All runs on one vCPU, no GPU. `seconds` is the full evaluation pass, not the ind
 |---|---|---|---|---|---|---|
 {table}
 
+![Recall at 1, 5 and 10 by configuration](results/figures/recall_by_config.png)
+
 What the numbers say:
 
 - **Arabic normalisation is worth {norm_gain:.1f} points of recall@1.** BM25 on raw tokens scores {pct(runs['bm25-naive']['recall_at']['1'])}; unifying alef forms, ta marbuta, ya, diacritics and Arabic-Indic digits takes it to {pct(runs['bm25-normalised']['recall_at']['1'])} with nothing else changed.
@@ -205,6 +207,7 @@ Reproduce every number in the table:
 ```bash
 make eval        # lexical ablation, about 30 seconds
 make eval-dense  # dense and hybrid rows
+make figures     # redraw results/figures/recall_by_config.png
 make readme      # regenerate this file from results/metrics.json
 ```
 

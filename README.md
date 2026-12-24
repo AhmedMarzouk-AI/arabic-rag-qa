@@ -42,6 +42,8 @@ All runs on one vCPU, no GPU. `seconds` is the full evaluation pass, not the ind
 | Dense, static multilingual embeddings | 32.9% | 54.4% | 62.0% | 0.420 | 54.4% | 13s |
 | Hybrid: BM25 + dense, reciprocal rank fusion | 43.5% | 66.3% | 72.8% | 0.532 | 65.1% | 11s |
 
+![Recall at 1, 5 and 10 by configuration](results/figures/recall_by_config.png)
+
 What the numbers say:
 
 - **Arabic normalisation is worth 2.1 points of recall@1.** BM25 on raw tokens scores 36.5%; unifying alef forms, ta marbuta, ya, diacritics and Arabic-Indic digits takes it to 38.5% with nothing else changed.
@@ -150,6 +152,7 @@ Reproduce every number in the table:
 ```bash
 make eval        # lexical ablation, about 30 seconds
 make eval-dense  # dense and hybrid rows
+make figures     # redraw results/figures/recall_by_config.png
 make readme      # regenerate this file from results/metrics.json
 ```
 
