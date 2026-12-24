@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arabic-rag-qa"
+version = "1.0.0"
+description = "Arabic retrieval-augmented question answering, with retrieval quality measured"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Ahmed Marzouk" }]
+keywords = ["arabic", "nlp", "rag", "retrieval", "bm25", "question-answering"]
+dependencies = ["numpy>=1.24", "scipy>=1.10"]
+
+[project.optional-dependencies]
+dense = ["model2vec>=0.13"]
+data = ["pyarrow>=14"]
+dev = ["pytest>=7", "ruff>=0.5"]
+
+[project.scripts]
+ragqa = "ragqa.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["ragqa*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

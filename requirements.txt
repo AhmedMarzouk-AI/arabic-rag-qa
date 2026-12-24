@@ -1,0 +1,6 @@
+numpy>=1.24
+scipy>=1.10
+# optional: dense retrieval (static embeddings, no torch)
+# model2vec>=0.13
+# optional: reading the ARCD parquet files
+# pyarrow>=14
