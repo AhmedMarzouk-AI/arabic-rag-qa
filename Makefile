@@ -1,6 +1,8 @@
 .PHONY: data corpus index eval eval-dense figures readme ask test lint all
 
-all: data corpus index eval readme
+# eval-dense needs the optional dense dependency (pip install model2vec); without it
+# results/metrics.json has no hybrid row and `make readme` cannot build the results table.
+all: data corpus index eval eval-dense readme
 
 data:
 	python scripts/download_data.py

@@ -181,7 +181,7 @@ make readme      # regenerate this file from results/metrics.json
 | Dataset | What it is | Licence |
 |---|---|---|
 | MLQA v1.0 (Arabic) | 5,852 questions over Arabic Wikipedia paragraphs | CC BY-SA 3.0 |
-| ARCD / Arabic-SQuAD v2.0 | 1,395 questions over Arabic Wikipedia articles | Apache 2.0 |
+| ARCD (Hugging Face `arcd`) | 1,395 questions over Arabic Wikipedia articles | MIT |
 
 Neither dataset is trained on. Both are used for evaluation only, and the corpus is the union
 of their gold passages so that a question has to find its own passage among 5,545 others.
