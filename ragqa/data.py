@@ -5,7 +5,7 @@ question, which is what makes retrieval measurable:
 
 * MLQA (Lewis et al., 2019), the Arabic half: 5,335 test and 517 dev questions over
   Arabic Wikipedia paragraphs.
-* ARCD / Arabic-SQuAD v2.0: 1,395 questions over Arabic Wikipedia articles.
+* ARCD (Hugging Face ``arcd``, MIT): 1,395 questions over Arabic Wikipedia articles.
 
 The corpus is the union of every unique gold passage, so a question has to find its
 own passage among thousands of others. Nothing is trained on either dataset; both
